@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 class ReversibleTest extends TestCase
 {
-    public function testFromFirst()
+    public function testFromFirst(): void
     {
         $xml = '<?xml version="1.0"?>
 <Person name="Alexander" surname="Letnikow"><Head size="big" mind="small"/></Person>
@@ -25,7 +25,7 @@ class ReversibleTest extends TestCase
         $this->assertEquals($xml, $result);
     }
 
-    public function testToFirst()
+    public function testToFirst(): void
     {
         $person = $this->generateTestPerson();
 

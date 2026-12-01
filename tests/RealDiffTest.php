@@ -7,12 +7,12 @@ use PHPUnit\Framework\TestCase;
 
 class RealDiffTest extends TestCase
 {
-    public function testXmlEqual()
+    public function testXmlEqual(): void
     {
         $this->assertNull($this->diff($this->getFirstText(), $this->getFirstText()));
     }
 
-    public function testNotEqualXml()
+    public function testNotEqualXml(): void
     {
         $diff = $this->diff($this->getFirstText(), $this->getSecondText());
         $this->assertNotNull($diff);

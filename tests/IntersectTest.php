@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class IntersectTest extends TestCase
 {
-    public function testIntersection()
+    public function testIntersection(): void
     {
         $xml = new Person("Alex", "Letni", [
             new Head("small", null, [
@@ -64,7 +64,7 @@ class IntersectTest extends TestCase
         );
     }
 
-    public function testEmptyIntersect()
+    public function testEmptyIntersect(): void
     {
         $first = new Person('Alex', "Lowe", [
             new XmlConvertibleObject('inner')
@@ -78,14 +78,14 @@ class IntersectTest extends TestCase
         $this->assertEquals('inner', $result->getXmlChildren()[0]->getXmlElementName());
     }
 
-    public function testDifferentElements()
+    public function testDifferentElements(): void
     {
         $xml = new Person();
         $compared = new Head();
         $this->assertNull($xml->xmlIntersect($compared));
     }
 
-    public function testOne()
+    public function testOne(): void
     {
         $first = new Person('Alex', "First");
         $second = clone $first;

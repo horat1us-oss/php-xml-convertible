@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 class XmlEqualityServiceTest extends TestCase
 {
-    public function testWrongAttribute()
+    public function testWrongAttribute(): void
     {
         $service = new XmlEqualityService();
 

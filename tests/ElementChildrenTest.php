@@ -11,14 +11,14 @@ class ElementChildrenTest extends TestCase implements XmlConvertibleInterface
 {
     use XmlConvertible;
 
-    public function testWithout()
+    public function testWithout(): void
     {
         $this->xmlChildren = null;
         $xml = $this->toXml();
         $this->assertEquals(0, $xml->childNodes->length);
     }
 
-    public function testInvalid()
+    public function testInvalid(): void
     {
         $this->xmlChildren = [
             new \UnexpectedValueException()
@@ -27,7 +27,7 @@ class ElementChildrenTest extends TestCase implements XmlConvertibleInterface
         $this->toXml();
     }
 
-    public function testOne()
+    public function testOne(): void
     {
         $doc = new \DOMDocument();
         $this->xmlChildren = [$this->toXml($doc)];
@@ -35,7 +35,7 @@ class ElementChildrenTest extends TestCase implements XmlConvertibleInterface
         $this->assertEquals(1, $xml->childNodes->length);
     }
 
-    public function testFew()
+    public function testFew(): void
     {
         $doc = new \DOMDocument();
         $this->xmlChildren = [

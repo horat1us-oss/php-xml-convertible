@@ -14,13 +14,13 @@ class ElementAttributesTest extends TestCase implements XmlConvertibleInterface
 
     public $attributes = [];
 
-    public function testWithout()
+    public function testWithout(): void
     {
         $xml = $this->toXml();
         $this->assertEquals(0, $xml->attributes->length);
     }
 
-    public function testFew()
+    public function testFew(): void
     {
         $this->attributes = [
             'a' => 1,

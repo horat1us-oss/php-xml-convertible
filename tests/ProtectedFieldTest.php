@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 class ProtectedFieldTest extends TestCase
 {
-    public function testFormingWithProtectedField()
+    public function testFormingWithProtectedField(): void
     {
         $object = new XmlWithProtectedField('object');
         $document = new \DOMDocument();

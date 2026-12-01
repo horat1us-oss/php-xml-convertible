@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class CloneTest extends TestCase
 {
-    public function testClone()
+    public function testClone(): void
     {
         $xml = new Person('Alex', 'Letnikow', [
             new Head('big', 'strong', [
@@ -30,7 +30,7 @@ class CloneTest extends TestCase
         );
     }
 
-    public function testCloneEmptyXmlChildren()
+    public function testCloneEmptyXmlChildren(): void
     {
         $xml = new Person();
 

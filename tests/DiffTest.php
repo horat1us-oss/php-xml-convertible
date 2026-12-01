@@ -11,7 +11,7 @@ use SebastianBergmann\PHPLOC\Log\XML;
 
 class DiffTest extends TestCase
 {
-    public function testDifferenceWithEmpty()
+    public function testDifferenceWithEmpty(): void
     {
         $first = new Person('Alex', 'Jobs');
         $second = new Person('Alex', 'Jobs', [
@@ -21,7 +21,7 @@ class DiffTest extends TestCase
         $this->assertInstanceOf(get_class($first), $diff);
     }
 
-    public function testDifferenceWithAdditional()
+    public function testDifferenceWithAdditional(): void
     {
         $first = new Person('Alex', 'Jobs', [
             new XmlConvertibleObject('a'),
@@ -38,7 +38,7 @@ class DiffTest extends TestCase
         $this->assertEquals('a', $diff->xmlChildren[0]->getXmlElementName());
     }
 
-    public function testDifferenceWithNoProperty()
+    public function testDifferenceWithNoProperty(): void
     {
         $a = new XmlConvertibleObject('undefined');
         $b = new XmlConvertibleObject('undefined');
@@ -47,7 +47,7 @@ class DiffTest extends TestCase
         $this->assertInstanceOf(get_class($a), $diff);
     }
 
-    public function testDifference()
+    public function testDifference(): void
     {
         $xml = $this->generateFirst();
         $compared = $this->generateSecond();

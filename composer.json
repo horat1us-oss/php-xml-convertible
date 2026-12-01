@@ -39,7 +39,6 @@
     "lint": "./vendor/bin/phpcs --standard=PSR12 ./src ./tests",
     "phpcbf": "./vendor/bin/phpcbf --standard=PSR12 ./src ./tests",
     "test": "./vendor/bin/phpunit",
-    "cover": "./vendor/bin/phpunit --coverage-text",
-    "cover-xml": "./vendor/bin/phpunit --coverage-clover ./coverage.xml"
+    "cover": "./vendor/bin/phpunit --coverage-clover=coverage.xml"
   }
 }
