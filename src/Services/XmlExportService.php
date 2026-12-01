@@ -53,7 +53,7 @@ class XmlExportService
             $xml->appendChild(
                 $child instanceof XmlConvertibleInterface
                     ? $child->toXml($this->document)
-                    : $child
+                    : $child,
             );
         }
 
@@ -76,7 +76,7 @@ class XmlExportService
     protected function createElement(): \DOMElement
     {
         return $this->getDocument()->createElement(
-            $this->getObject()->getXmlElementName()
+            $this->getObject()->getXmlElementName(),
         );
     }
 

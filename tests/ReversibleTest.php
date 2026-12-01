@@ -59,7 +59,7 @@ class ReversibleTest extends TestCase
 
         $childPerson->xmlChildren = [
             $subChildPersonFirst,
-            $subChildPersonSecond
+            $subChildPersonSecond,
         ];
 
         $person->xmlChildren = [$childPerson];

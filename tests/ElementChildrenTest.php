@@ -21,7 +21,7 @@ class ElementChildrenTest extends TestCase implements XmlConvertibleInterface
     public function testInvalid(): void
     {
         $this->xmlChildren = [
-            new \UnexpectedValueException()
+            new \UnexpectedValueException(),
         ];
         $this->expectException(\TypeError::class);
         $this->toXml();

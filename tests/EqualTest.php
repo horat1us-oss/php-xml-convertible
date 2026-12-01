@@ -33,7 +33,7 @@ class EqualTest extends TestCase
 
         $comparedPerson = Person::fromXml($person->toXml());
         $comparedPerson->xmlChildren = [new XmlConvertibleObject('sample', [
-            clone $person
+            clone $person,
         ])];
 
         $this->assertTrue($comparedPerson->xmlEqual($comparedPerson));
@@ -51,7 +51,7 @@ class EqualTest extends TestCase
 
         $person->xmlChildren = [
             new Person(),
-            $test = new XmlConvertibleObject('test')
+            $test = new XmlConvertibleObject('test'),
         ];
         $test->{'a'} = 2;
 

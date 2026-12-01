@@ -36,7 +36,7 @@ class AliasTest extends TestCase
         $this->expectException(\UnexpectedValueException::class);
         Person::fromXml($document, [
             'Person' => 2,
-            'Some' => Person::class
+            'Some' => Person::class,
         ]);
     }
 
@@ -94,7 +94,7 @@ class AliasTest extends TestCase
         $objectXml = $object->toXml();
 
         $service = new XmlParserService($objectXml, [
-            $object
+            $object,
         ]);
         $reverse = $service->convert();
         $this->assertEquals($object->xmlElementName, $reverse->getXmlElementName());

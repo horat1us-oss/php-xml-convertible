@@ -15,7 +15,7 @@ class DiffTest extends TestCase
     {
         $first = new Person('Alex', 'Jobs');
         $second = new Person('Alex', 'Jobs', [
-            new XmlConvertibleObject()
+            new XmlConvertibleObject(),
         ]);
         $diff = $first->xmlDiff($second);
         $this->assertInstanceOf(get_class($first), $diff);
@@ -65,7 +65,7 @@ class DiffTest extends TestCase
 
         $this->assertInstanceOf(
             XmlConvertibleObject::class,
-            $result->xmlChildren[0]->xmlChildren[0]
+            $result->xmlChildren[0]->xmlChildren[0],
         );
         $this->assertNull($result->xmlChildren[0]->xmlChildren[0]->xmlChildren);
     }
@@ -78,7 +78,7 @@ class DiffTest extends TestCase
                 new XmlConvertibleObject('Eye', [
                     new Person('Adam', 'Morgan'),
                 ]),
-            ])
+            ]),
         ]);
     }
 
@@ -89,7 +89,7 @@ class DiffTest extends TestCase
                 new XmlConvertibleObject('Eye', [
                     new Person('Adam', 'Morgan'),
                 ]),
-            ])
+            ]),
         ]);
     }
 }

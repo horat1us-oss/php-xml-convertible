@@ -16,7 +16,7 @@ class ProtectedFieldTest extends TestCase
 
         $this->assertEquals(
             "<?xml version=\"1.0\"?>\n<XmlWithProtectedField protectedField=\"{$object->getProtectedField()}\"/>\n",
-            $string
+            $string,
         );
     }
 }

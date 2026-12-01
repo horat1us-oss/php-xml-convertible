@@ -15,8 +15,8 @@ class CloneTest extends TestCase
             new Head('big', 'strong', [
                 new XmlConvertibleObject('Test', [
                     new XmlConvertibleObject('undefined'),
-                ])
-            ])
+                ]),
+            ]),
         ]);
 
         $cloned = clone $xml;
@@ -26,7 +26,7 @@ class CloneTest extends TestCase
         $cloned->xmlChildren[0]->xmlChildren[0]->xmlChildren[0]->{'a'} = 2;
         $this->assertNotEquals(
             $xml->getXmlChildren()[0]->xmlChildren[0]->xmlChildren[0]->{'a'},
-            $cloned->xmlChildren[0]->xmlChildren[0]->xmlChildren[0]->{'a'}
+            $cloned->xmlChildren[0]->xmlChildren[0]->xmlChildren[0]->{'a'},
         );
     }
 

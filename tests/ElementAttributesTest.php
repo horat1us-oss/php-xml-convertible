@@ -28,8 +28,8 @@ class ElementAttributesTest extends TestCase implements XmlConvertibleInterface
             // This attribute must be ignored
             'array' => [1,2,3],
             'null' => null,
-            'object' => (object)[1,2,3],
-         ];
+            'object' => (object) [1,2,3],
+        ];
         $xml = $this->toXml();
         $this->assertEquals(2, $xml->attributes->length);
 

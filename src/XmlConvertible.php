@@ -33,7 +33,7 @@ trait XmlConvertible
      * @return XmlConvertible|XmlConvertibleInterface|null
      */
     public function xmlIntersect(
-        XmlConvertibleInterface $xml
+        XmlConvertibleInterface $xml,
     ) {
         $service = new XmlIntersectionService($this, $xml);
         return $service->intersect();
