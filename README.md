@@ -3,7 +3,6 @@
 [![Total Downloads](https://poser.pugx.org/horat1us/php-xml-convertible/downloads)](https://packagist.org/packages/horat1us/php-xml-convertible)
 [![Test & Lint](https://github.com/horat1us-oss/php-xml-convertible/actions/workflows/php.yml/badge.svg?branch=master)](https://github.com/horat1us-oss/php-xml-convertible/actions/workflows/php.yml)
 [![codecov](https://codecov.io/gh/horat1us-oss/php-xml-convertible/branch/master/graph/badge.svg)](https://codecov.io/gh/horat1us-oss/php-xml-convertible)
-[![Latest Unstable Version](https://poser.pugx.org/horat1us/php-xml-convertible/v/unstable)](https://packagist.org/packages/horat1us/php-xml-convertible)
 [![License](https://poser.pugx.org/horat1us/php-xml-convertible/license)](https://packagist.org/packages/horat1us/php-xml-convertible)
 
 1. [Trait](./src/XmlConvertible.php)  
