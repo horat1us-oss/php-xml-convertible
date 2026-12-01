@@ -9,3 +9,4 @@
 /composer.lock export-ignore
 /README.md export-ignore
 /.php-cs-fixer.dist.php export-ignore
+/codecov.yml export-ignore
