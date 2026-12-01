@@ -14,14 +14,14 @@ class ElementNameTest extends TestCase implements XmlConvertibleInterface
 {
     use XmlConvertible;
 
-    public function testDefault()
+    public function testDefault(): void
     {
         $this->xmlElementName = null;
         $xml = $this->toXml();
         $this->assertEquals('ElementNameTest', $xml->tagName);
     }
 
-    public function testCustom()
+    public function testCustom(): void
     {
         $this->xmlElementName = 'someThingDifferent';
         $xml = $this->toXml();

@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class AliasTest extends TestCase
 {
-    public function testWrongAliasClass()
+    public function testWrongAliasClass(): void
     {
         $xml = '<?xml version="1.0"?>
 <Person name="Alexander" surname="Letnikow"><Head size="big" mind="small"/></Person>
@@ -24,7 +24,7 @@ class AliasTest extends TestCase
         ]);
     }
 
-    public function testWrongAliasType()
+    public function testWrongAliasType(): void
     {
         $xml = '<?xml version="1.0"?>
 <Person name="Alexander" surname="Letnikow"><Head size="big" mind="small"/></Person>
@@ -36,11 +36,11 @@ class AliasTest extends TestCase
         $this->expectException(\UnexpectedValueException::class);
         Person::fromXml($document, [
             'Person' => 2,
-            'Some' => Person::class
+            'Some' => Person::class,
         ]);
     }
 
-    public function testWrongAliasInstance()
+    public function testWrongAliasInstance(): void
     {
         $xml = '<?xml version="1.0"?>
 <Person name="Alexander" surname="Letnikow"><Head size="big" mind="small"/></Person>
@@ -56,7 +56,7 @@ class AliasTest extends TestCase
         ]);
     }
 
-    public function testCustomAlias()
+    public function testCustomAlias(): void
     {
         $xml = '<?xml version="1.0"?>
 <Person name="Alexander" surname="Letnikow"><Head size="big" mind="small"/></Person>
@@ -71,7 +71,7 @@ class AliasTest extends TestCase
         $this->assertInstanceOf(XmlConvertibleObject::class, $person);
     }
 
-    public function testCustomAliasInstance()
+    public function testCustomAliasInstance(): void
     {
         $xml = '<?xml version="1.0"?>
 <Person name="Alexander" surname="Letnikow"><Head size="big" mind="small"/></Person>
@@ -88,13 +88,13 @@ class AliasTest extends TestCase
         $this->assertNotEquals($instance, $person);
     }
 
-    public function testAutoAlias()
+    public function testAutoAlias(): void
     {
         $object = new XmlConvertibleObject('alias');
         $objectXml = $object->toXml();
 
         $service = new XmlParserService($objectXml, [
-            $object
+            $object,
         ]);
         $reverse = $service->convert();
         $this->assertEquals($object->xmlElementName, $reverse->getXmlElementName());

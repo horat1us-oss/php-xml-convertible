@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class EqualTest extends TestCase
 {
-    public function testNotEqualAttributes()
+    public function testNotEqualAttributes(): void
     {
         $person = new Person();
         $person->name = 'Alexander';
@@ -25,7 +25,7 @@ class EqualTest extends TestCase
         $this->assertFalse($comparedPerson->xmlEqual($person));
     }
 
-    public function testNotEqualChildren()
+    public function testNotEqualChildren(): void
     {
         $person = new Person();
         $person->name = 'Alexander';
@@ -33,7 +33,7 @@ class EqualTest extends TestCase
 
         $comparedPerson = Person::fromXml($person->toXml());
         $comparedPerson->xmlChildren = [new XmlConvertibleObject('sample', [
-            clone $person
+            clone $person,
         ])];
 
         $this->assertTrue($comparedPerson->xmlEqual($comparedPerson));
@@ -43,7 +43,7 @@ class EqualTest extends TestCase
         $this->assertFalse($person->xmlEqual($comparedPerson));
     }
 
-    public function testEqual()
+    public function testEqual(): void
     {
         $person = new Person();
         $person->name = 'Alexander';
@@ -51,7 +51,7 @@ class EqualTest extends TestCase
 
         $person->xmlChildren = [
             new Person(),
-            $test = new XmlConvertibleObject('test')
+            $test = new XmlConvertibleObject('test'),
         ];
         $test->{'a'} = 2;
 

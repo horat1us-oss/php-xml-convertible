@@ -89,7 +89,7 @@ class XmlParserService
             ) {
                 throw new \UnexpectedValueException(
                     get_class($object) . ' must have defined ' . $attribute->name . ' XML property',
-                    4
+                    4,
                 );
             }
             $object->{$attribute->name} = $attribute->value;
@@ -157,7 +157,7 @@ class XmlParserService
         }
         if (!is_string($element)) {
             throw new \UnexpectedValueException(
-                "All aliases must be instance or class implements " . XmlConvertibleInterface::class
+                "All aliases must be instance or class implements " . XmlConvertibleInterface::class,
             );
         }
 
@@ -193,12 +193,12 @@ class XmlParserService
                 $element->getXmlProperties(),
                 function ($property) use ($element) {
                     return empty($element->{$property});
-                }
+                },
             ),
             function (bool $carry, $property) use ($element) {
                 return $carry && $this->element->attributes->getNamedItem($property) != $element->{$property};
             },
-            true
+            true,
         );
     }
 }

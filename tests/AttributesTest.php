@@ -8,7 +8,7 @@ use PHPUnit\Framework\TestCase;
 
 class AttributesTest extends TestCase
 {
-    public function testWrongAttribute()
+    public function testWrongAttribute(): void
     {
         $xml = '<?xml version="1.0"?>
 <Person name="Alexander" surname="Letnikow" middlename="Alexandrovich"><Head size="big" mind="small"/></Person>
@@ -23,7 +23,7 @@ class AttributesTest extends TestCase
         $person = Person::fromXml($document);
     }
 
-    public function testAttributes()
+    public function testAttributes(): void
     {
         $name = 'Alexander';
         $surname = 'Letnikow';
@@ -39,7 +39,7 @@ class AttributesTest extends TestCase
         $this->assertEquals($surname, $person->surname);
     }
 
-    public function testWithDefaultObject()
+    public function testWithDefaultObject(): void
     {
         $name = 'Alexander';
         $surname = 'Letnikow';

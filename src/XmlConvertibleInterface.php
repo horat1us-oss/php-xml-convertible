@@ -23,7 +23,7 @@ interface XmlConvertibleInterface
      * @return XmlConvertible|XmlConvertibleInterface|null
      */
     public function xmlIntersect(
-        XmlConvertibleInterface $xml
+        XmlConvertibleInterface $xml,
     );
 
     /**

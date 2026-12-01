@@ -34,7 +34,7 @@ class XmlEqualityService
      */
     public function __construct(
         ?XmlConvertibleInterface $first = null,
-        ?XmlConvertibleInterface $second = null
+        ?XmlConvertibleInterface $second = null,
     ) {
         $this->first = $first;
         $this->second = $second;

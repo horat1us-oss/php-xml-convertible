@@ -32,7 +32,7 @@ class XmlDifferenceService
      */
     public function __construct(
         XmlConvertibleInterface $source,
-        XmlConvertibleInterface $target
+        XmlConvertibleInterface $target,
     ) {
         $this
             ->setSource($source)
@@ -80,11 +80,11 @@ class XmlDifferenceService
     {
         $sourceChildren = array_map(
             fn($child) => $this->transform($child),
-            $this->getSource()->getXmlChildren() ?? []
+            $this->getSource()->getXmlChildren() ?? [],
         );
         $targetChildren = array_map(
             fn($child) => $this->transform($child),
-            $this->getTarget()->getXmlChildren() ?? []
+            $this->getTarget()->getXmlChildren() ?? [],
         );
         $sourceChildren = array_filter(
             $sourceChildren,
@@ -95,11 +95,11 @@ class XmlDifferenceService
                     }
                 }
                 return true;
-            }
+            },
         );
         $diffChildren = array_map(
             fn(XmlConvertibleInterface $child) => $this->findDifference($child),
-            $sourceChildren
+            $sourceChildren,
         );
         return array_filter($diffChildren);
     }
@@ -120,7 +120,7 @@ class XmlDifferenceService
      * @return XmlConvertibleInterface|null
      */
     protected function findDifference(
-        XmlConvertibleInterface $child
+        XmlConvertibleInterface $child,
     ) {
         foreach ($this->getTarget()->getXmlChildren() ?? [] as $comparedChild) {
             $target = $this->transform($comparedChild);

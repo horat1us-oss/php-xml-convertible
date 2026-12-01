@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 class XmlParserServiceTest extends TestCase
 {
-    public function testGetters()
+    public function testGetters(): void
     {
         $xml = '<?xml version="1.0"?>
 <Person name="Alexander" surname="Letnikow"><Head size="big" mind="small"/></Person>
@@ -21,7 +21,7 @@ class XmlParserServiceTest extends TestCase
         $this->assertEquals([], $service->getAliases());
     }
 
-    public function testIncorrectDocument()
+    public function testIncorrectDocument(): void
     {
         $document = new \stdClass();
         $this->expectException(\InvalidArgumentException::class);

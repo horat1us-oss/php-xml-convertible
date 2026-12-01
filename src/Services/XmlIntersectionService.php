@@ -38,7 +38,7 @@ class XmlIntersectionService
      */
     public function __construct(
         XmlConvertibleInterface $source,
-        XmlConvertibleInterface $target
+        XmlConvertibleInterface $target,
     ) {
         $this
             ->setSource($source)
@@ -57,7 +57,7 @@ class XmlIntersectionService
         $newChildren = array_uintersect(
             $this->getTarget()->getXmlChildren() ?? [],
             $this->getSource()->getXmlChildren() ?? [],
-            [$this, 'compare']
+            [$this, 'compare'],
         );
 
         return clone $this->getSource()->setXmlChildren($newChildren);

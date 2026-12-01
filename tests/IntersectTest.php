@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 
 class IntersectTest extends TestCase
 {
-    public function testIntersection()
+    public function testIntersection(): void
     {
         $xml = new Person("Alex", "Letni", [
             new Head("small", null, [
@@ -17,7 +17,7 @@ class IntersectTest extends TestCase
                 new XmlConvertibleObject('Eye', [
                     new Person('Adam', 'Morgan'),
                 ]),
-            ])
+            ]),
         ]);
 
         $compared = new Person("Alex", "Letni", [
@@ -25,7 +25,7 @@ class IntersectTest extends TestCase
                 new XmlConvertibleObject('Eye', [
                     new Person('Adam', 'Morgan'),
                 ]),
-            ])
+            ]),
         ]);
 
 
@@ -43,31 +43,31 @@ class IntersectTest extends TestCase
         // Eye
         $this->assertInstanceOf(XmlConvertibleObject::class, $result->xmlChildren[0]->xmlChildren[0]);
         $this->assertNotNull(
-            $result->xmlChildren[0]->xmlChildren[0]->xmlChildren
+            $result->xmlChildren[0]->xmlChildren[0]->xmlChildren,
         );
         $this->assertCount(
             1,
             // Sub-person
-            $result->xmlChildren[0]->xmlChildren[0]->xmlChildren
+            $result->xmlChildren[0]->xmlChildren[0]->xmlChildren,
         );
         $this->assertInstanceOf(
             Person::class,
-            $subPerson = $result->xmlChildren[0]->xmlChildren[0]->xmlChildren[0]
+            $subPerson = $result->xmlChildren[0]->xmlChildren[0]->xmlChildren[0],
         );
         $this->assertEquals(
             'Adam',
-            $subPerson->name
+            $subPerson->name,
         );
         $this->assertEquals(
             'Morgan',
-            $subPerson->surname
+            $subPerson->surname,
         );
     }
 
-    public function testEmptyIntersect()
+    public function testEmptyIntersect(): void
     {
         $first = new Person('Alex', "Lowe", [
-            new XmlConvertibleObject('inner')
+            new XmlConvertibleObject('inner'),
         ]);
         $second = clone $first;
 
@@ -78,14 +78,14 @@ class IntersectTest extends TestCase
         $this->assertEquals('inner', $result->getXmlChildren()[0]->getXmlElementName());
     }
 
-    public function testDifferentElements()
+    public function testDifferentElements(): void
     {
         $xml = new Person();
         $compared = new Head();
         $this->assertNull($xml->xmlIntersect($compared));
     }
 
-    public function testOne()
+    public function testOne(): void
     {
         $first = new Person('Alex', "First");
         $second = clone $first;

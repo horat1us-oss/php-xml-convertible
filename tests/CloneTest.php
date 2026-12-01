@@ -9,14 +9,14 @@ use PHPUnit\Framework\TestCase;
 
 class CloneTest extends TestCase
 {
-    public function testClone()
+    public function testClone(): void
     {
         $xml = new Person('Alex', 'Letnikow', [
             new Head('big', 'strong', [
                 new XmlConvertibleObject('Test', [
                     new XmlConvertibleObject('undefined'),
-                ])
-            ])
+                ]),
+            ]),
         ]);
 
         $cloned = clone $xml;
@@ -26,11 +26,11 @@ class CloneTest extends TestCase
         $cloned->xmlChildren[0]->xmlChildren[0]->xmlChildren[0]->{'a'} = 2;
         $this->assertNotEquals(
             $xml->getXmlChildren()[0]->xmlChildren[0]->xmlChildren[0]->{'a'},
-            $cloned->xmlChildren[0]->xmlChildren[0]->xmlChildren[0]->{'a'}
+            $cloned->xmlChildren[0]->xmlChildren[0]->xmlChildren[0]->{'a'},
         );
     }
 
-    public function testCloneEmptyXmlChildren()
+    public function testCloneEmptyXmlChildren(): void
     {
         $xml = new Person();
 

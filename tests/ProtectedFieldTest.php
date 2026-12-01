@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 class ProtectedFieldTest extends TestCase
 {
-    public function testFormingWithProtectedField()
+    public function testFormingWithProtectedField(): void
     {
         $object = new XmlWithProtectedField('object');
         $document = new \DOMDocument();
@@ -16,7 +16,7 @@ class ProtectedFieldTest extends TestCase
 
         $this->assertEquals(
             "<?xml version=\"1.0\"?>\n<XmlWithProtectedField protectedField=\"{$object->getProtectedField()}\"/>\n",
-            $string
+            $string,
         );
     }
 }

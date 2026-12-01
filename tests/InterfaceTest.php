@@ -7,7 +7,7 @@ use PHPUnit\Framework\TestCase;
 
 class InterfaceTest extends TestCase
 {
-    public function testElementName()
+    public function testElementName(): void
     {
         $object = new XmlConvertibleObject();
         $object->setXmlElementName('a');
@@ -17,7 +17,7 @@ class InterfaceTest extends TestCase
         $this->assertNotEquals($object->getXmlElementName(), $object->xmlElementName);
     }
 
-    public function testChildren()
+    public function testChildren(): void
     {
         $object = new XmlConvertibleObject();
         $object->setXmlChildren([]);
