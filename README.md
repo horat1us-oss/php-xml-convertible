@@ -1,5 +1,5 @@
 # Simple trait that converts your object to DOMElement (XML)
-[![PHP Composer](https://github.com/Horat1us/php-xml-convertible/actions/workflows/php.yml/badge.svg?branch=master)](https://github.com/Horat1us/php-xml-convertible/actions/workflows/php.yml)
+[![PHP Composer](https://github.com/horat1us-oss/php-xml-convertible/actions/workflows/php.yml/badge.svg?branch=master)](https://github.com/horat1us-oss/php-xml-convertible/actions/workflows/php.yml)
 [![Code Coverage](https://scrutinizer-ci.com/g/Horat1us/php-xml-convertible/badges/coverage.png?b=master)](https://scrutinizer-ci.com/g/Horat1us/php-xml-convertible/?branch=master)
 [![Scrutinizer Code Quality](https://scrutinizer-ci.com/g/Horat1us/php-xml-convertible/badges/quality-score.png?b=master)](https://scrutinizer-ci.com/g/Horat1us/php-xml-convertible/?branch=master)
 [![Latest Stable Version](https://poser.pugx.org/horat1us/php-xml-convertible/v/stable)](https://packagist.org/packages/horat1us/php-xml-convertible)
